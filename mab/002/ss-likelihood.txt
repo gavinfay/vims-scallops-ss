@@ -1,0 +1,39 @@
+### 001
+
+LIKELIHOOD report:2 1746.62
+Component logL*Lambda Lambda
+TOTAL 1746.62 NA
+Catch 0.053693 NA
+Equil_catch 0.0105416 NA
+Survey 77.4937 NA
+Length_comp 1211.08 NA
+Age_comp 325.163 NA
+Recruitment 32.6805 1
+InitEQ_Regime 0 1
+Forecast_Recruitment 0 1
+Parm_priors 8.01087 1
+Parm_softbounds 0.0249935  NA
+Parm_devs 92.1047 1
+Crash_Pen 0 1
+#_info_for_Laplace_calculations
+NoBias_corr_Recruitment(info_only) 32.6805 1
+Laplace_obj_fun(info_only) 1746.62 NA
+#
+Fleet:  ALL 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 
+Catch_lambda: _  1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+Catch_like: 0.053693  0.000221475 0.0534715 0 0 0 0 0 0 0 0 0 0 0 0 0
+Init_equ_lambda: _  1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+Init_equ_like: 0.0105416  0.0105416 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Surv_lambda: _  0 0 1 1 0 1 0 0 0 0 1 1 1 0 0
+Surv_like: 77.4937  0 0 15.8792 20.1488 3.56962 31.1279 198.725 13.5895 279.69 24.0563 -4.509 16.7559 -1.909 0 0
+Surv_N_use: _  0 0 45 14 7 16 41 5 41 5 3 12 2 0 0
+Surv_N_skip: _  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Length_lambda: _  1 1 1 1 0 1 0 0 0 0 1 1 1 1 0
+Length_like: 1211.08  144.276 225.466 413.009 112.234 72.5805 161.909 3115.62 321.6 950.096 221.329 23.7561 38.0895 13.3322 79.0099 847.813
+Length_N_use: _  11 31 39 11 7 16 41 5 40 5 3 6 2 7 7
+Length_N_skip: _  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Age_lambda: _  0 0 0 0 0 0 0 0 0 0 0 0 0 1 0
+Age_like: 325.163  0 0 0 0 0 0 0 0 0 0 0 0 0 325.163 1732.04
+Age_N_use: _  0 0 0 0 0 0 0 0 0 0 0 0 0 81 79
+Age_N_skip: _  0 0 0 0 0 0 0 0 0 0 0 0 0 4 4
+

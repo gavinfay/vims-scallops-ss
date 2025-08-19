@@ -1,0 +1,126 @@
+plotting age and length data
+
+```{r}
+library(tidyverse)
+library(janitor)
+```
+
+
+load data
+```{r}
+agecomp <- readRDS("agecomp_data.rds") |>
+  mutate(age = as.numeric(age))
+agecomp
+```
+
+
+```{r}
+agecomp |>
+  filter(age <= 10) |>
+  ggplot() +
+  aes(x = age, y = length, col = region) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.4,
+                                              dodge.width = 0.8),
+              alpha = 0.2) +
+  stat_summary(fun = median, geom = "crossbar",
+               position = position_dodge(width=0.8),
+               width = 0.8) +
+  facet_wrap(~year) +
+  scale_x_continuous(breaks = seq(0, 10, by = 1),
+                     limits = c(0, 10),          # Set x-axis range
+    labels = 0:10) + 
+  #xlim(0,10) +
+#  theme_minimal() +
+  theme_bw() + theme(panel.border = element_blank(), #panel.grid.major = element_blank(),
+panel.grid.minor = element_blank(), axis.line = element_line(colour = "black")) +
+  labs(y = "length (mm)") +
+  NULL
+```
+
+```{r}
+cohort <- agecomp |>
+  #filter(age <= 10) |>
+  mutate(cohort = year-age)
+```
+
+
+```{r}
+cohort |>
+  filter(age <= 10,
+         cohort >= 2013) |>
+  ggplot() +
+  aes(x = age, y = length, col = region) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.4,
+                                              dodge.width = 0.8),
+              alpha = 0.2) +
+  stat_summary(fun = median, geom = "crossbar",
+               position = position_dodge(width=0.8),
+               width = 0.8) +
+  facet_wrap(~cohort) +
+  scale_x_continuous(breaks = seq(0, 10, by = 1),
+                     limits = c(0, 10),          # Set x-axis range
+    labels = 0:10) + 
+  #xlim(0,10) +
+#  theme_minimal() +
+  theme_bw() + theme(panel.border = element_blank(), #panel.grid.major = element_blank(),
+panel.grid.minor = element_blank(), axis.line = element_line(colour = "black")) +
+  labs(y = "length (mm)") +
+  NULL
+```
+
+```{r}
+mean_growth <- agecomp |>
+  group_by(region, age, year) |>
+  summarize(mulen = mean(length),
+            sdlen = sd(length))
+```
+
+```{r}
+mean_growth |>
+  filter(age <= 10) |>
+  mutate(year = factor(year)) |>
+  ggplot() + 
+  aes(x = age, y = mulen, group = year, col = year) +
+  geom_line() +
+  facet_wrap(~region)
+```
+```{r}
+mean_growth |>
+  filter(age <= 10) |>
+  mutate(year = factor(year)) |>
+  ggplot() + 
+  aes(x = age, y = mulen, group = year, col = year) +
+  geom_point() +
+#  geom_errorbar(aes(ymin = mulen - sdlen,
+ #                   ymax = mulen + sdlen)) +
+  facet_wrap(~region)
+```
+
+```{r}
+mean_growth2 <- cohort |>
+  group_by(region, age, cohort) |>
+  summarize(mulen = mean(length),
+            sdlen = sd(length))
+```
+
+
+```{r}
+mean_growth2 |>
+  filter(age <= 10,
+         cohort >= 2013) |>
+  ggplot() + 
+  aes(x = age, y = mulen, group = cohort, col = factor(cohort)) +
+  geom_line() +
+  facet_wrap(~region) +
+  labs(col = "cohort")
+```
+```{r}
+mean_growth2 |>
+  filter(age <= 10,
+         cohort >= 2013) |>
+  ggplot() + 
+  aes(x = age, y = mulen, group = cohort, col = factor(cohort)) +
+  geom_point() +
+  facet_wrap(~region) +
+  labs(col = "cohort")
+```
